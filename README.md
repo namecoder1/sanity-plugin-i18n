@@ -11,12 +11,11 @@ that fills in every other configured language from your source text.
 
 ## Requirements
 
-- `sanity` package `^6.10.0` or later — this is the first release that ships
-  `@sanity/ui` v4, which the plugin's UI is built against. On Sanity `^5` (and on
-  `^6.0`–`^6.9`) the plugin would pull in a second, conflicting copy of `@sanity/ui`.
-- React `^19.2` — required transitively by `@sanity/ui` v4 and by Sanity itself,
+- `sanity` package `^6.28.0` or `^7` — Sanity Studio v6 (6.28 or later) or v7.
+  Studios on `^6.10`–`^6.27` can stay on version 2 of this plugin.
+- React `^19.2.2` — required transitively by `@sanity/ui` v4 and by Sanity itself,
   which peer-depends on React `^19.2.2` from v5 onwards. React 18 is not supported.
-- Node.js `>=20.19 <22` or `>=22.12`
+- Node.js `>=22.12`
 
 ## Installation
 

@@ -18,22 +18,24 @@ vi.mock('../lib/useLanguageSettings', () => ({
 
 // Both are `@internal` presentational components from `sanity`; importing the real
 // ones would drag the whole Studio runtime into a unit test.
-//
+vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy', () => ({
+  FieldPresence: ({presence}: {presence: unknown[]}) => (
+    <div data-testid="presence">{presence.length}</div>
+  ),
+  FormFieldValidationStatus: ({validation}: {validation: unknown[]}) => (
+    <div data-testid="validation">{validation.length}</div>
+  ),
+}))
+
 // `useTranslation` is swapped for a real i18next instance holding the plugin's own
 // bundles: the Studio's locale provider is internal and needs a full workspace, and
 // without it the hook would render every key as the key itself (see the mock).
-vi.mock('sanity', async () => {
-  const actual = await vi.importActual<typeof import('sanity')>('sanity')
+vi.mock('sanity/i18n', async () => {
+  const actual = await vi.importActual<typeof import('sanity/i18n')>('sanity/i18n')
   const {useTestTranslation} = await import('../__mocks__/translation')
   return {
     ...actual,
     useTranslation: useTestTranslation,
-    FieldPresence: ({presence}: {presence: unknown[]}) => (
-      <div data-testid="presence">{presence.length}</div>
-    ),
-    FormFieldValidationStatus: ({validation}: {validation: unknown[]}) => (
-      <div data-testid="validation">{validation.length}</div>
-    ),
   }
 })
 

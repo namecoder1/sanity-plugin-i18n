@@ -1,7 +1,7 @@
 import {Flex, Spinner, Text} from '@sanity/ui'
 import {useEffect} from 'react'
-import {useTranslation} from 'sanity'
 import type {Tool} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 import {useRouter} from 'sanity/router'
 
 import {LANGUAGE_SETTINGS_DOC_ID} from '../config'

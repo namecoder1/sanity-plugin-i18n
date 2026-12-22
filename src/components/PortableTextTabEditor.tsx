@@ -24,7 +24,7 @@ import {UnderlineIcon} from '@sanity/icons/Underline'
 import {Box, Button, Flex, useTheme_v2} from '@sanity/ui'
 import {useEffect} from 'react'
 import type {ComponentType} from 'react'
-import {useTranslation} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 
 import {I18N_NAMESPACE} from '../i18n'
 import {
