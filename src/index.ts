@@ -1,3 +1,4 @@
+import '@sanity/ui/styles.css'
 import {EarthGlobeIcon} from '@sanity/icons/EarthGlobe'
 import {definePlugin} from 'sanity'
 

@@ -29,8 +29,8 @@
  * })
  * ```
  *
- * Defined here rather than in `i18n.ts`, which imports `sanity`: the test stand-in
- * for `useTranslation` reads it from inside a mock of `sanity`, and importing the
+ * Defined here rather than in `i18n.ts`, which imports `sanity/i18n`: the test stand-in
+ * for `useTranslation` reads it from inside a mock of `sanity/i18n`, and importing the
  * module being mocked from there deadlocks.
  *
  * @public
