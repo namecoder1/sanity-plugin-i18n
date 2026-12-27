@@ -97,15 +97,34 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm run --if-present test
 
+  test-min-studio:
+    needs: build
+    if: github.event.inputs.test != 'false'
+    runs-on: ubuntu-latest
+    name: Oldest supported Studio
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - run: npm i -g --force corepack@0.36.0 && corepack enable
+      - run: pnpm install --frozen-lockfile
+        # The lockfile pins the latest Studio major. This swaps in the lowest version the
+        # `sanity` peer range allows, so a change that only works on the latest one fails
+        # here. Keep it in step with `peerDependencies.sanity`.
+      - run: pnpm add --save-dev --save-exact sanity@6.28.0
+      - run: pnpm run --if-present typecheck
+      - run: pnpm run --if-present test
+
   release:
     permissions:
       contents: write # to be able to publish a GitHub release
       issues: write # to be able to comment on released issues
       pull-requests: write # to be able to comment on released pull requests
       id-token: write # to enable use of OIDC for npm provenance
-    needs: [build, test]
+    needs: [build, test, test-min-studio]
     # only run if opt-in during workflow_dispatch
-    if: always() && github.event.inputs.release == 'true' && needs.build.result != 'failure' && needs.test.result != 'failure' && needs.test.result != 'cancelled'
+    if: always() && github.event.inputs.release == 'true' && needs.build.result != 'failure' && needs.test.result != 'failure' && needs.test.result != 'cancelled' && needs.test-min-studio.result != 'failure' && needs.test-min-studio.result != 'cancelled'
     runs-on: ubuntu-latest
     name: Semantic release
     steps:
