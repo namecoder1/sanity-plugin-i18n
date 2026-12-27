@@ -2,8 +2,12 @@ import {TranslateIcon} from '@sanity/icons/Translate'
 import {Card, Flex, Text, Button} from '@sanity/ui'
 import {useToast} from '@sanity/ui/toast'
 import {useMemo, useState} from 'react'
-import {useDocumentOperation, useEditState, useTranslation} from 'sanity'
 import type {DocumentLayoutProps} from 'sanity'
+import {
+  useDocumentOperation,
+  useEditState,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
+import {useTranslation} from 'sanity/i18n'
 
 import type {AutoI18nConfig} from '../config'
 import {I18N_NAMESPACE} from '../i18n'

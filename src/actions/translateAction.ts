@@ -1,8 +1,10 @@
 import {TranslateIcon} from '@sanity/icons/Translate'
 import {useToast} from '@sanity/ui/toast'
 import {useState} from 'react'
-import {useClient, useDocumentOperation, useTranslation} from 'sanity'
+import {useClient} from 'sanity'
 import type {DocumentActionComponent, DocumentActionProps} from 'sanity'
+import {useDocumentOperation} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
+import {useTranslation} from 'sanity/i18n'
 
 import type {AutoI18nConfig} from '../config'
 import {I18N_NAMESPACE} from '../i18n'

@@ -17,6 +17,10 @@ export default defineConfig({
     },
   }),
 
+  // Keep `sideEffects: false` in package.json instead of the list pkg-utils would write
+  // for the `@sanity/ui/styles.css` import, which the Studio already loads itself.
+  sideEffects: false,
+
   // Remove this block to enable stricter TSDoc / API Extractor checks
   tsdoc: {
     rules: {

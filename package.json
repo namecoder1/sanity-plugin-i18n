@@ -8,6 +8,7 @@
     "l10n",
     "sanity",
     "sanity-plugin",
+    "sanity-studio-plugin",
     "translation"
   ],
   "homepage": "https://www.sanity.io/plugins/sanity-plugin-i18n",
@@ -65,8 +66,8 @@
     "@commitlint/config-conventional": "^21.2.2",
     "@portabletext/editor": "^8.0.2",
     "@sanity/browserslist-config": "^1.0.5",
-    "@sanity/pkg-utils": "^12.3.0",
-    "@sanity/plugin-kit": "^10.0.8",
+    "@sanity/pkg-utils": "^14.3.6",
+    "@sanity/plugin-kit": "^12.2.0",
     "@sanity/semantic-release-preset": "^6.0.0",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/react": "^16.3.3",
@@ -76,29 +77,24 @@
     "i18next": "^26.5.11",
     "jsdom": "^30.0.1",
     "lint-staged": "^17.4.1",
-    "oxfmt": "^0.63.0",
-    "oxlint": "^1.79.0",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.98.0",
     "oxlint-tsgolint": "^7.0.2001",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8",
-    "sanity": "^6.10.1",
-    "styled-components": "^6.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^7.1.0",
+    "styled-components": "^6.7.0",
     "typescript": "^6.0.3",
     "vitest": "^4.1.11"
   },
   "peerDependencies": {
     "@portabletext/editor": "^7.11 || ^8",
-    "react": "^19.2",
-    "sanity": "^6.10.0"
+    "react": "^19.2.2",
+    "sanity": "^6.28.0 || ^7.0.0"
   },
   "browserslist": "extends @sanity/browserslist-config",
   "engines": {
-    "node": ">=20.19 <22 || >=22.12"
+    "node": ">=22.12"
   },
-  "packageManager": "pnpm@12.18.0",
-  "sanityPlugin": {
-    "verifyPackage": {
-      "tsconfig": false
-    }
-  }
+  "packageManager": "pnpm@12.18.0"
 }

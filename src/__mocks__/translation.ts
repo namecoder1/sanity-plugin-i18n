@@ -18,8 +18,8 @@ import itIT from '../locales/it-IT'
  * Mock it in with:
  *
  * ```ts
- * vi.mock('sanity', async () => ({
- *   ...(await vi.importActual<typeof import('sanity')>('sanity')),
+ * vi.mock('sanity/i18n', async () => ({
+ *   ...(await vi.importActual<typeof import('sanity/i18n')>('sanity/i18n')),
  *   useTranslation: (await import('../__mocks__/translation')).useTestTranslation,
  * }))
  * ```

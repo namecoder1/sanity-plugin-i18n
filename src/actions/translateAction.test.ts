@@ -8,14 +8,22 @@ import {afterEach, describe, expect, it, vi} from 'vitest'
 // `useTranslation` comes from the plugin's own bundles — see the mock for why.
 vi.mock('sanity', async () => {
   const actual = await vi.importActual<typeof import('sanity')>('sanity')
+  return {
+    ...actual,
+    useClient: () => ({}),
+  }
+})
+vi.mock('sanity/i18n', async () => {
+  const actual = await vi.importActual<typeof import('sanity/i18n')>('sanity/i18n')
   const {useTestTranslation} = await import('../__mocks__/translation')
   return {
     ...actual,
     useTranslation: useTestTranslation,
-    useClient: () => ({}),
-    useDocumentOperation: () => ({patch: {execute: vi.fn()}}),
   }
 })
+vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy', () => ({
+  useDocumentOperation: () => ({patch: {execute: vi.fn()}}),
+}))
 vi.mock('@sanity/ui/toast', () => ({useToast: () => ({push: vi.fn()})}))
 
 const {createTranslateAction} = await import('./translateAction')

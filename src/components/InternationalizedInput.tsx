@@ -12,16 +12,12 @@ import {
   Spinner,
 } from '@sanity/ui'
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
+import {insert, set, setIfMissing, unset, type ArrayOfObjectsInputProps} from 'sanity'
 import {
   FieldPresence,
   FormFieldValidationStatus,
-  insert,
-  set,
-  setIfMissing,
-  unset,
-  useTranslation,
-  type ArrayOfObjectsInputProps,
-} from 'sanity'
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
+import {useTranslation} from 'sanity/i18n'
 
 import {I18N_NAMESPACE} from '../i18n'
 import {
