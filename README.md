@@ -13,9 +13,9 @@ that fills in every other configured language from your source text.
 
 - `sanity` package `^6.28.0` or `^7` — Sanity Studio v6 (6.28 or later) or v7.
   Studios on `^6.10`–`^6.27` can stay on version 2 of this plugin.
-- React `^19.2.2` — required transitively by `@sanity/ui` v4 and by Sanity itself,
-  which peer-depends on React `^19.2.2` from v5 onwards. React 18 is not supported.
-- Node.js `>=22.12`
+- React `^19.2.2` on Studio v6, `^19.3.1` on Studio v7 — the ranges Sanity itself
+  requires. React 18 is not supported.
+- Node.js `>=22.12` on Studio v6, `>=22.21` on Studio v7
 
 ## Installation
 
@@ -232,8 +232,9 @@ for any other singleton — the plugin exports two helpers for your own `structu
 
 ```ts
 // structure.ts
-import type {StructureBuilder} from 'sanity/structure'
+
 import {languageSettingsListItem, excludeLanguageSettingsType} from 'sanity-plugin-i18n'
+import type {StructureBuilder} from 'sanity/structure'
 
 export const structure = (S: StructureBuilder) =>
   S.list()
@@ -448,7 +449,7 @@ What we do, and what we learned, wiring the plugin into real Studios.
 
 - **MyMemory**: `email` alone is enough to raise the rate limit. Only set `apiKey` with a
   key you know is valid: MyMemory rejects the whole request with `403 AUTHENTICATION
-FAILURE` when the key does not match, rather than ignoring it.
+  FAILURE` when the key does not match, rather than ignoring it.
 - **Azure**: build the Function on `sanity-plugin-i18n/core` (see
   [`azure-function-template/`](https://github.com/namecoder1/sanity-plugin-i18n/blob/main/azure-function-template/README.md))
   instead of copying the translation logic into it, and keep its `sanity-plugin-i18n`

@@ -58,8 +58,8 @@
     "watch": "pkg-utils watch --strict"
   },
   "dependencies": {
-    "@sanity/icons": "^5.2.1",
-    "@sanity/ui": "^4.0.6"
+    "@sanity/icons": "^5.4.1",
+    "@sanity/ui": "^4.4.16"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.2.2",

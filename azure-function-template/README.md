@@ -167,7 +167,7 @@ save."
   one request (up to 100 texts per call), rather than one request per span. On a long
   rich-text field this is the difference between a handful of calls and hundreds.
 - **Local testing**: `npx sanity@latest functions test translate-azure --document-id <id>
---dataset <dataset> --with-user-token` runs the function locally, but does NOT read the
+  --dataset <dataset> --with-user-token` runs the function locally, but does NOT read the
   secrets set with `functions env add` (those only apply to the remote deploy) — to test
   locally with real values, pass them as shell environment variables, e.g.
   `AZURE_TRANSLATOR_KEY=... npx sanity@latest functions test ...`.
