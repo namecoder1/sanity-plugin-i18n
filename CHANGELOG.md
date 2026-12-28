@@ -5,6 +5,23 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [3.0.0](https://github.com/namecoder1/sanity-plugin-i18n/compare/v2.2.0...v3.0.0) (2026-12-28)
+
+### ⚠ BREAKING CHANGES
+
+- peerDependencies now require sanity ^6.28.0 || ^7.0.0 and react ^19.2.2,
+  and engines require Node.js >=22.12. Studios on 6.10-6.27 can stay on version 2.
+
+Co-authored-by: Cursor Agent <cursoragent@cursor.com>
+
+### Features
+
+- support Sanity Studio v6 and v7 ([#7](https://github.com/namecoder1/sanity-plugin-i18n/issues/7)) ([db1207a](https://github.com/namecoder1/sanity-plugin-i18n/commit/db1207ae9707dd028185c21ef70bc31a58864588))
+
+### Bug Fixes
+
+- require the @sanity/ui and @sanity/icons versions Studio 6.28 ships ([#8](https://github.com/namecoder1/sanity-plugin-i18n/issues/8)) ([b42826f](https://github.com/namecoder1/sanity-plugin-i18n/commit/b42826fe3ba960b2257c0278c766c4fe9523c90f))
+
 ## [2.2.0](https://github.com/namecoder1/sanity-plugin-i18n/compare/v2.1.2...v2.2.0) (2026-10-28)
 
 ### Features
