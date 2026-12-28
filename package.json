@@ -80,6 +80,7 @@
     "oxfmt": "^0.82.0",
     "oxlint": "^1.98.0",
     "oxlint-tsgolint": "^7.0.2001",
+    "prettier": "^3.10.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "sanity": "^7.1.0",
